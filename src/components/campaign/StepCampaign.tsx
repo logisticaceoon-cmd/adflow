@@ -19,15 +19,10 @@ const OBJECTIVES: { value: AdFlowObjective; Icon: LucideIcon; label: string; des
   { value: 'instagram_traffic',  Icon: Instagram,     label: 'Tráfico a Instagram',    desc: 'Llevar personas a tu perfil de Instagram',        color: '#E1306C' },
 ]
 
-const DURATIONS: { value: 7 | 14 | 30 | 0; label: string; sub: string }[] = [
-  { value: 7,  label: '7',  sub: 'días' },
-  { value: 14, label: '14', sub: 'días' },
-  { value: 30, label: '30', sub: 'días' },
-  { value: 0,  label: '∞',  sub: 'continua' },
-]
-
 const BUDGET_MIN = 1
 const BUDGET_MAX = 100
+const DURATION_MIN = 7
+const DURATION_MAX = 90
 
 export default function StepCampaign({ form, setField, currSymbol, budgetUSD, error, onNext }: Props) {
   const totalLabel = form.duration > 0
@@ -149,7 +144,7 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
           {/* Vertical divider */}
           <div style={{ width: 1, alignSelf: 'stretch', background: 'var(--ds-card-border)' }} />
 
-          {/* Duration — pills */}
+          {/* Duration — big number + slider */}
           <div style={{ flex: 1 }}>
             <p style={{
               fontSize: 10, fontWeight: 700, letterSpacing: '0.1em',
@@ -158,39 +153,39 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
               Duración
             </p>
 
-            <div style={{ display: 'flex', gap: 8 }}>
-              {DURATIONS.map(d => {
-                const active = form.duration === d.value
-                return (
-                  <button
-                    key={d.value}
-                    type="button"
-                    onClick={() => setField('duration', d.value)}
-                    className="transition-all"
-                    style={{
-                      flex: 1,
-                      padding: '14px 8px', borderRadius: 10, cursor: 'pointer',
-                      textAlign: 'center',
-                      border: active ? '1.5px solid var(--ds-color-success)' : '1.5px solid var(--ds-card-border)',
-                      background: active ? 'rgba(34,197,94,0.06)' : 'var(--ds-bg-elevated)',
-                    }}
-                  >
-                    <p style={{
-                      fontSize: 18, fontWeight: 800, lineHeight: 1,
-                      color: active ? 'var(--ds-color-success)' : 'var(--ds-text-primary)',
-                      marginBottom: 2,
-                    }}>
-                      {d.label}
-                    </p>
-                    <p style={{
-                      fontSize: 10, fontWeight: 500,
-                      color: active ? 'var(--ds-color-success)' : 'var(--ds-text-muted)',
-                    }}>
-                      {d.sub}
-                    </p>
-                  </button>
-                )
-              })}
+            {/* Big number */}
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 2, marginBottom: 16 }}>
+              <span style={{ fontSize: 42, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, color: 'var(--ds-text-primary)' }}>
+                {form.duration || '∞'}
+              </span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--ds-text-muted)', marginLeft: 4 }}>
+                {form.duration > 0 ? 'días' : 'continua'}
+              </span>
+            </div>
+
+            {/* Slider */}
+            <div style={{ position: 'relative', marginBottom: 8 }}>
+              <input
+                type="range"
+                min={DURATION_MIN}
+                max={DURATION_MAX}
+                value={form.duration || DURATION_MAX}
+                onChange={e => {
+                  const v = Number(e.target.value)
+                  setField('duration', v >= DURATION_MAX ? 0 : v)
+                }}
+                style={{
+                  width: '100%', height: 6,
+                  appearance: 'none', WebkitAppearance: 'none',
+                  borderRadius: 99, cursor: 'pointer',
+                  background: `linear-gradient(to right, var(--ds-color-success) ${(((form.duration || DURATION_MAX) - DURATION_MIN) / (DURATION_MAX - DURATION_MIN)) * 100}%, var(--ds-card-border) ${(((form.duration || DURATION_MAX) - DURATION_MIN) / (DURATION_MAX - DURATION_MIN)) * 100}%)`,
+                  outline: 'none',
+                }}
+              />
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
+                <span style={{ fontSize: 10, color: 'var(--ds-text-muted)' }}>{DURATION_MIN} días</span>
+                <span style={{ fontSize: 10, color: 'var(--ds-text-muted)' }}>∞ continua</span>
+              </div>
             </div>
           </div>
         </div>

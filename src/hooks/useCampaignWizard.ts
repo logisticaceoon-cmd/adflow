@@ -18,7 +18,7 @@ export interface WizardState {
   campaign_promo: string
   campaign_objective: AdFlowObjective | ''
   daily_budget: number
-  duration: 7 | 14 | 30 | 0   // 0 = continuous
+  duration: number   // days, 0 = continuous
   // Media
   mediaFiles: File[]
   mediaPreviews: Array<string | null>
