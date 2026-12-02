@@ -1,5 +1,5 @@
 'use client'
-// Step 1 (unified): Promo + Objective + Budget + Duration
+// Step 1 (unified): Promo + Objective + Budget (slider) + Duration (pills)
 import type { WizardState, AdFlowObjective } from '@/hooks/useCampaignWizard'
 import { ShoppingCart, MessageCircle, Instagram } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -19,23 +19,27 @@ const OBJECTIVES: { value: AdFlowObjective; Icon: LucideIcon; label: string; des
   { value: 'instagram_traffic',  Icon: Instagram,     label: 'Tráfico a Instagram',    desc: 'Llevar personas a tu perfil de Instagram',        color: '#E1306C' },
 ]
 
-const DURATIONS: { value: 7 | 14 | 30 | 0; label: string; desc: string }[] = [
-  { value: 7,  label: '7 días',     desc: 'Test rápido' },
-  { value: 14, label: '14 días',    desc: 'Recomendado' },
-  { value: 30, label: '30 días',    desc: 'Ciclo completo' },
-  { value: 0,  label: 'Continua',   desc: 'Sin fecha fin' },
+const DURATIONS: { value: 7 | 14 | 30 | 0; label: string; sub: string }[] = [
+  { value: 7,  label: '7',  sub: 'días' },
+  { value: 14, label: '14', sub: 'días' },
+  { value: 30, label: '30', sub: 'días' },
+  { value: 0,  label: '∞',  sub: 'continua' },
 ]
 
-const BUDGET_PRESETS = [5, 10, 15, 25, 50]
+const BUDGET_MIN = 1
+const BUDGET_MAX = 100
 
 export default function StepCampaign({ form, setField, currSymbol, budgetUSD, error, onNext }: Props) {
-  const totalEstimate = form.duration > 0
-    ? `${currSymbol}${(form.daily_budget * form.duration).toLocaleString()} total`
-    : `${currSymbol}${form.daily_budget}/día`
+  const totalLabel = form.duration > 0
+    ? `${currSymbol}${(form.daily_budget * form.duration).toLocaleString()}`
+    : `${currSymbol}${form.daily_budget}`
+  const totalSuffix = form.duration > 0
+    ? `en ${form.duration} días`
+    : 'por día (sin fin)'
 
   return (
     <div className="space-y-5">
-      {/* ── Promo description ──────────────────────────────────────────── */}
+      {/* ── Promo description ── */}
       <div className="card" style={{ padding: '24px 28px' }}>
         <label className="label" style={{ fontSize: 14, marginBottom: 8 }}>
           ¿Qué querés promocionar?
@@ -53,7 +57,7 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
         </p>
       </div>
 
-      {/* ── Objective ──────────────────────────────────────────────────── */}
+      {/* ── Objective ── */}
       <div className="card" style={{ padding: '24px 28px' }}>
         <label className="label" style={{ fontSize: 14, marginBottom: 12 }}>
           ¿Cuál es tu objetivo?
@@ -69,12 +73,8 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                 className="text-left transition-all"
                 style={{
                   padding: '20px 18px', borderRadius: 14, cursor: 'pointer',
-                  border: active
-                    ? `2px solid ${obj.color}`
-                    : '2px solid var(--ds-card-border)',
-                  background: active
-                    ? `${obj.color}0D`
-                    : 'var(--ds-bg-elevated)',
+                  border: active ? `2px solid ${obj.color}` : '2px solid var(--ds-card-border)',
+                  background: active ? `${obj.color}0D` : 'var(--ds-bg-elevated)',
                 }}
               >
                 <div style={{
@@ -97,52 +97,68 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
         </div>
       </div>
 
-      {/* ── Budget + Duration ──────────────────────────────────────────── */}
+      {/* ── Budget + Duration ── */}
       <div className="card" style={{ padding: '24px 28px' }}>
-        <div className="grid grid-cols-2 gap-6">
-          {/* Budget */}
-          <div>
-            <label className="label" style={{ fontSize: 14, marginBottom: 8 }}>
-              Presupuesto diario ({currSymbol})
-            </label>
-            <div className="flex items-center gap-3 mb-3">
+        <div style={{ display: 'flex', gap: 32, alignItems: 'flex-start' }}>
+
+          {/* Budget — big number + slider only */}
+          <div style={{ flex: 1 }}>
+            <p style={{
+              fontSize: 10, fontWeight: 700, letterSpacing: '0.1em',
+              textTransform: 'uppercase', color: 'var(--ds-text-muted)', marginBottom: 16,
+            }}>
+              Presupuesto diario
+            </p>
+
+            {/* Big number */}
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 2, marginBottom: 16 }}>
+              <span style={{ fontSize: 18, fontWeight: 600, color: 'var(--ds-text-primary)' }}>{currSymbol}</span>
+              <span style={{ fontSize: 42, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, color: 'var(--ds-text-primary)' }}>
+                {form.daily_budget}
+              </span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--ds-text-muted)', marginLeft: 2 }}>/día</span>
+            </div>
+
+            {/* Slider */}
+            <div style={{ position: 'relative', marginBottom: 8 }}>
               <input
-                type="number"
-                min={1}
-                className="input-field"
+                type="range"
+                min={BUDGET_MIN}
+                max={BUDGET_MAX}
                 value={form.daily_budget}
-                onChange={e => setField('daily_budget', Math.max(1, Number(e.target.value)))}
-                style={{ fontSize: 24, fontWeight: 800, textAlign: 'center', maxWidth: 120 }}
+                onChange={e => setField('daily_budget', Number(e.target.value))}
+                style={{
+                  width: '100%', height: 6,
+                  appearance: 'none', WebkitAppearance: 'none',
+                  borderRadius: 99, cursor: 'pointer',
+                  background: `linear-gradient(to right, var(--ds-color-success) ${((form.daily_budget - BUDGET_MIN) / (BUDGET_MAX - BUDGET_MIN)) * 100}%, var(--ds-card-border) ${((form.daily_budget - BUDGET_MIN) / (BUDGET_MAX - BUDGET_MIN)) * 100}%)`,
+                  outline: 'none',
+                }}
               />
-              <div>
-                <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)' }}>{totalEstimate}</p>
-                {budgetUSD && <p style={{ fontSize: 11, color: 'var(--ds-text-muted)' }}>{budgetUSD}</p>}
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4 }}>
+                <span style={{ fontSize: 10, color: 'var(--ds-text-muted)' }}>{currSymbol}{BUDGET_MIN}</span>
+                <span style={{ fontSize: 10, color: 'var(--ds-text-muted)' }}>{currSymbol}{BUDGET_MAX}</span>
               </div>
             </div>
-            <div className="flex gap-2 flex-wrap">
-              {BUDGET_PRESETS.map(amount => (
-                <button
-                  key={amount}
-                  type="button"
-                  onClick={() => setField('daily_budget', amount)}
-                  className="transition-all"
-                  style={{
-                    padding: '5px 14px', borderRadius: 99, fontSize: 12, fontWeight: 600, cursor: 'pointer',
-                    background: form.daily_budget === amount ? 'var(--ds-color-success)' : 'var(--ds-bg-elevated)',
-                    color: form.daily_budget === amount ? '#fff' : 'var(--ds-text-secondary)', /* #fff ok: on green bg */
-                    border: form.daily_budget === amount ? '1px solid var(--ds-color-success)' : '1px solid var(--ds-card-border)',
-                  }}
-                >
-                  {currSymbol}{amount}
-                </button>
-              ))}
-            </div>
+
+            {budgetUSD && (
+              <p style={{ fontSize: 11, color: 'var(--ds-text-muted)', marginTop: 4 }}>{budgetUSD}</p>
+            )}
           </div>
 
-          {/* Duration */}
-          <div>
-            <label className="label" style={{ fontSize: 14, marginBottom: 8 }}>¿Por cuánto tiempo?</label>
-            <div className="grid grid-cols-2 gap-2">
+          {/* Vertical divider */}
+          <div style={{ width: 1, alignSelf: 'stretch', background: 'var(--ds-card-border)' }} />
+
+          {/* Duration — pills */}
+          <div style={{ flex: 1 }}>
+            <p style={{
+              fontSize: 10, fontWeight: 700, letterSpacing: '0.1em',
+              textTransform: 'uppercase', color: 'var(--ds-text-muted)', marginBottom: 16,
+            }}>
+              Duración
+            </p>
+
+            <div style={{ display: 'flex', gap: 8 }}>
               {DURATIONS.map(d => {
                 const active = form.duration === d.value
                 return (
@@ -150,17 +166,28 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                     key={d.value}
                     type="button"
                     onClick={() => setField('duration', d.value)}
-                    className="text-left transition-all"
+                    className="transition-all"
                     style={{
-                      padding: '10px 12px', borderRadius: 10, cursor: 'pointer',
-                      border: active ? '2px solid var(--ds-color-success)' : '2px solid var(--ds-card-border)',
-                      background: active ? 'rgba(34,197,94,0.08)' : 'var(--ds-bg-elevated)',
+                      flex: 1,
+                      padding: '14px 8px', borderRadius: 10, cursor: 'pointer',
+                      textAlign: 'center',
+                      border: active ? '1.5px solid var(--ds-color-success)' : '1.5px solid var(--ds-card-border)',
+                      background: active ? 'rgba(34,197,94,0.06)' : 'var(--ds-bg-elevated)',
                     }}
                   >
-                    <p style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--ds-color-success)' : 'var(--ds-text-primary)' }}>
+                    <p style={{
+                      fontSize: 18, fontWeight: 800, lineHeight: 1,
+                      color: active ? 'var(--ds-color-success)' : 'var(--ds-text-primary)',
+                      marginBottom: 2,
+                    }}>
                       {d.label}
                     </p>
-                    <p style={{ fontSize: 10, color: 'var(--ds-text-secondary)' }}>{d.desc}</p>
+                    <p style={{
+                      fontSize: 10, fontWeight: 500,
+                      color: active ? 'var(--ds-color-success)' : 'var(--ds-text-muted)',
+                    }}>
+                      {d.sub}
+                    </p>
                   </button>
                 )
               })}
@@ -168,18 +195,28 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
           </div>
         </div>
 
-        {/* AI recommendation tip */}
-        <div className="mt-4 p-3 rounded-lg" style={{
+        {/* Total estimate bar */}
+        <div style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+          padding: '12px 16px', borderRadius: 10, marginTop: 20,
           background: 'rgba(34,197,94,0.06)',
           border: '1px solid rgba(34,197,94,0.15)',
         }}>
-          <p style={{ fontSize: 12, color: 'var(--ds-color-success)', fontWeight: 600 }}>
-            La IA recomienda {currSymbol}15-25/día para empezar y optimizar con datos reales en 7-14 días.
-          </p>
+          <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--ds-text-secondary)' }}>
+            Inversión total estimada
+          </span>
+          <div>
+            <span style={{ fontSize: 16, fontWeight: 800, color: 'var(--ds-color-success)' }}>
+              {totalLabel}
+            </span>
+            <span style={{ fontSize: 11, color: 'var(--ds-text-muted)', marginLeft: 6 }}>
+              {totalSuffix}
+            </span>
+          </div>
         </div>
       </div>
 
-      {/* ── Error + Next ───────────────────────────────────────────────── */}
+      {/* ── Error + Next ── */}
       {error && (
         <div className="p-3.5 rounded-xl text-sm" style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.28)', color: '#f87171' }}>
           {error}

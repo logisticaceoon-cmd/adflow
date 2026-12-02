@@ -906,6 +906,39 @@
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
   }
 
+  /* ── Range slider (budget) ── */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 99px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ds-color-success);
+    border: 3px solid var(--ds-bg-deep);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ds-color-success);
+    border: 3px solid var(--ds-bg-deep);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+
   /* Generic glass form controls (any input/textarea/select inside dashboard) */
   .dashboard-layout input:not(.input-field):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   .dashboard-layout textarea:not(.input-field),
