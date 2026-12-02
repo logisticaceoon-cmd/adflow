@@ -135,7 +135,7 @@ export default function LabsPage() {
 
         <h1
           style={{
-            fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+            fontFamily: 'inherit',
             fontSize: 28, fontWeight: 700,
             color: 'var(--ds-text-primary)',
             letterSpacing: '-0.02em',
@@ -211,7 +211,7 @@ export default function LabsPage() {
                 <div>
                   <h3
                     style={{
-                      fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+                      fontFamily: 'inherit',
                       fontSize: 18, fontWeight: 700,
                       color: 'var(--ds-text-primary)',
                       letterSpacing: '-0.01em',

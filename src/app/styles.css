@@ -330,7 +330,7 @@
   html, body {
     background-color: var(--ds-bg-deep);
     color: var(--ds-text-primary);
-    font-family: var(--font-body), 'Inter', system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -957,7 +957,7 @@
   ───────────────────────────────────────────────────────────── */
   /* ── Typography hierarchy ── */
   .page-title {
-    font-family: var(--font-display), system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-size: clamp(1.5rem, 2.5vw, 1.875rem);
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -967,7 +967,7 @@
   }
   .section-title {
     @apply text-base font-bold;
-    font-family: var(--font-display), system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     color: #f0f0ff;
     line-height: 1.3;
   }
@@ -977,7 +977,7 @@
     line-height: 1.6;
   }
   .font-display {
-    font-family: system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     font-feature-settings: 'cv01','cv02','cv03';
   }
   /* Pink → teal vivid gradient text */

@@ -21,7 +21,7 @@ export default function HeroLevel({ fullName }: Props) {
       </p>
 
       <h1 style={{
-        fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+        fontFamily: 'inherit',
         fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em',
         color: 'var(--ds-text-primary)', lineHeight: 1.2,
       }}>

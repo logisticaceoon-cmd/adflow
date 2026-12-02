@@ -304,7 +304,7 @@ export default function StepPublish({
             <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ds-color-primary)', marginBottom: 4 }}>
               Tu campaña está lista
             </p>
-            <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 16, fontWeight: 800, color: 'var(--ds-text-primary)', lineHeight: 1.2 }}>
+            <h2 style={{ fontFamily: 'inherit', fontSize: 16, fontWeight: 800, color: 'var(--ds-text-primary)', lineHeight: 1.2 }}>
               {campaign?.name || 'Campaña generada por IA'}
             </h2>
           </div>

@@ -48,7 +48,7 @@ export default function SectionHeader({ title, subtitle, action }: SectionHeader
     }}>
       <div style={{ flex: 1, minWidth: 0 }}>
         <h2 style={{
-          fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+          fontFamily: 'inherit',
           fontSize: 16, fontWeight: 600,
           color: 'var(--ds-text-primary)',
           letterSpacing: '-0.01em',

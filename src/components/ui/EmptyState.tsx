@@ -66,7 +66,7 @@ export default function EmptyState({
         {icon}
       </div>
       <h3 style={{
-        fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+        fontFamily: 'inherit',
         fontSize: titleSize, fontWeight: 800, color: '#fff',
         letterSpacing: '-0.01em',
         marginBottom: 6,

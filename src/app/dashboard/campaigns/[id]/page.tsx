@@ -268,7 +268,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
         overflow: 'hidden',
       }}>
         <h1 style={{
-          fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+          fontFamily: 'inherit',
           fontSize: 28, fontWeight: 700, color: 'var(--ds-text-primary)',
           letterSpacing: '-0.02em', marginBottom: 14, lineHeight: 1.15,
         }}>
@@ -320,7 +320,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
           {kpiPills.map(k => (
             <div key={k.label}>
               <p style={{ fontSize: 10, fontWeight: 700, color: 'var(--ds-text-secondary)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 2 }}>{k.label}</p>
-              <p style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 800, color: '#fff' }}>{k.value}</p>
+              <p style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 800, color: '#fff' }}>{k.value}</p>
             </div>
           ))}
         </div>
@@ -439,7 +439,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
                 : intelligence.nextBestAction.urgency === 'medium' ? 'Importante' : 'Baja'}
             </p>
             <p style={{
-              fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+              fontFamily: 'inherit',
               fontSize: 15, fontWeight: 600,
               color: 'var(--ds-text-primary)', marginBottom: 4, lineHeight: 1.3,
             }}>
@@ -454,7 +454,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
 
       {/* ─── SECCIÓN C: RENDIMIENTO DETALLADO ─────────────────────────── */}
       <div className="module-enter module-enter-3 card p-6 mb-6">
-        <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
+        <h2 style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
           Rendimiento detallado
         </h2>
         <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)', marginBottom: 20 }}>
@@ -482,7 +482,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
                   {m.label}
                 </p>
                 <p style={{
-                  fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 20, fontWeight: 800,
+                  fontFamily: 'inherit', fontSize: 20, fontWeight: 800,
                   color: valueColor, lineHeight: 1.1,
                 }}>
                   {m.value}
@@ -499,7 +499,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
           border: '1px solid rgba(255,255,255,0.06)',
         }}>
           <p style={{
-            fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 13, fontWeight: 700,
+            fontFamily: 'inherit', fontSize: 13, fontWeight: 700,
             color: '#fff', marginBottom: 12,
           }}>
             Evolución diaria
@@ -510,7 +510,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
 
       {/* ─── SECCIÓN D: ESTRUCTURA INTERNA ─────────────────────────────── */}
       <div className="module-enter module-enter-4 card p-6 mb-6">
-        <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
+        <h2 style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
           Estructura de la campaña
         </h2>
         <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)', marginBottom: 20 }}>
@@ -530,7 +530,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                     <span style={{ fontSize: 16 }}>🎯</span>
-                    <p style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 14, fontWeight: 700, color: '#fff' }}>
+                    <p style={{ fontFamily: 'inherit', fontSize: 14, fontWeight: 700, color: '#fff' }}>
                       Conjunto {i + 1}: {s.name}
                     </p>
                   </div>
@@ -604,7 +604,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
       {/* ─── SECCIÓN E: PREVIEWS DE CREATIVOS ─────────────────────────── */}
       {allAds.length > 0 && (
         <div className="module-enter module-enter-5 card p-6 mb-6">
-          <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
+          <h2 style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
             Creativos de la campaña
           </h2>
           <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)', marginBottom: 20 }}>
@@ -678,7 +678,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
 
       {/* ─── SECCIÓN F: HISTORIAL DE ACCIONES ─────────────────────────── */}
       <div className="module-enter module-enter-6 card p-6 mb-6">
-        <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
+        <h2 style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
           Historial de la campaña
         </h2>
         <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)', marginBottom: 20 }}>
@@ -729,7 +729,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
       {/* ─── SECCIÓN H: AUTOMATIZACIONES ACTIVAS ─────────────────────── */}
       <div className="module-enter module-enter-7 card p-6 mb-6">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-          <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 700, color: '#fff' }}>
+          <h2 style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 700, color: '#fff' }}>
             ⚡ Automatizaciones
           </h2>
           <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ds-text-muted)' }}>
@@ -829,7 +829,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
 
       {/* ─── SECCIÓN G: RECOMENDACIONES ─────────────────────────────── */}
       <div className="module-enter module-enter-7 card p-6 mb-6">
-        <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
+        <h2 style={{ fontFamily: 'inherit', fontSize: 18, fontWeight: 700, color: '#fff', marginBottom: 4 }}>
           Recomendaciones para esta campaña
         </h2>
         <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)', marginBottom: 20 }}>
@@ -856,7 +856,7 @@ export default async function CampaignDetailPage({ params }: { params: { id: str
                 {r.icon}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 14, fontWeight: 700, color: '#fff', marginBottom: 2 }}>
+                <p style={{ fontFamily: 'inherit', fontSize: 14, fontWeight: 700, color: '#fff', marginBottom: 2 }}>
                   {r.title}
                 </p>
                 <p style={{ fontSize: 12, color: 'var(--ds-text-secondary)', lineHeight: 1.4 }}>{r.desc}</p>

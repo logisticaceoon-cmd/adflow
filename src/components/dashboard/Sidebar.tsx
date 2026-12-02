@@ -143,7 +143,7 @@ export default function Sidebar({ user, profile }: Props) {
             <Zap size={14} color="var(--ds-color-primary)" strokeWidth={2.5} />
           </div>
           <div>
-            <span style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 17, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--ds-text-primary)' }}>
+            <span style={{ fontFamily: 'inherit', fontSize: 17, fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--ds-text-primary)' }}>
               AdFlow
             </span>
           </div>
@@ -291,7 +291,7 @@ export default function Sidebar({ user, profile }: Props) {
 
                 <div className="flex items-baseline gap-1.5 mb-2">
                   <span style={{
-                    fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+                    fontFamily: 'inherit',
                     fontSize: 24, fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1,
                     color: creditsLow ? '#fca5a5' : '#ffffff',
                   }}>

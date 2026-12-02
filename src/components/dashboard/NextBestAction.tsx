@@ -76,7 +76,7 @@ export default function NextBestAction({ primaryAction, secondaryActions }: Prop
 
           {/* Main title — Space Grotesk 16px, clamp to 2 lines */}
           <p style={{
-            fontFamily: 'var(--font-display), Space Grotesk, sans-serif',
+            fontFamily: 'inherit',
             fontSize: 16, fontWeight: 600, color: 'var(--ds-text-primary)',
             letterSpacing: '-0.01em',
             lineHeight: 1.4, marginBottom: 8,

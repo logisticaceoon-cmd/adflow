@@ -146,7 +146,7 @@ export default function CampaignActions({
     <div className="card p-5 mb-5" style={{
     }}>
       <div className="flex items-center justify-between mb-4">
-        <h3 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 15, fontWeight: 700, color: '#fff' }}>
+        <h3 style={{ fontFamily: 'inherit', fontSize: 15, fontWeight: 700, color: '#fff' }}>
           ⚙️ Acciones de campaña
         </h3>
       </div>

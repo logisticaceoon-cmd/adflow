@@ -1,10 +1,6 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next'
-import { Space_Grotesk, Inter } from 'next/font/google'
 import './styles.css'
-
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' })
-const inter = Inter({ subsets: ['latin'], variable: '--font-body' })
 
 export const metadata: Metadata = {
   title: 'AdFlow — Anuncios de Facebook con IA',
@@ -22,7 +18,7 @@ const themeInitScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" data-theme="dark" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="es" data-theme="dark">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
