@@ -128,9 +128,9 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                   className="transition-all"
                   style={{
                     padding: '5px 14px', borderRadius: 99, fontSize: 12, fontWeight: 600, cursor: 'pointer',
-                    background: form.daily_budget === amount ? 'var(--ds-color-primary)' : 'var(--ds-bg-elevated)',
+                    background: form.daily_budget === amount ? 'var(--ds-color-success)' : 'var(--ds-bg-elevated)',
                     color: form.daily_budget === amount ? '#fff' : 'var(--ds-text-secondary)',
-                    border: form.daily_budget === amount ? '1px solid var(--ds-color-primary)' : '1px solid var(--ds-card-border)',
+                    border: form.daily_budget === amount ? '1px solid var(--ds-color-success)' : '1px solid var(--ds-card-border)',
                   }}
                 >
                   {currSymbol}{amount}
@@ -153,11 +153,11 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                     className="text-left transition-all"
                     style={{
                       padding: '10px 12px', borderRadius: 10, cursor: 'pointer',
-                      border: active ? '2px solid var(--ds-color-primary)' : '2px solid var(--ds-card-border)',
-                      background: active ? 'rgba(79,110,247,0.08)' : 'var(--ds-bg-elevated)',
+                      border: active ? '2px solid var(--ds-color-success)' : '2px solid var(--ds-card-border)',
+                      background: active ? 'rgba(34,197,94,0.08)' : 'var(--ds-bg-elevated)',
                     }}
                   >
-                    <p style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--ds-color-primary)' : '#fff' }}>
+                    <p style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--ds-color-success)' : '#fff' }}>
                       {d.label}
                     </p>
                     <p style={{ fontSize: 10, color: 'var(--ds-text-secondary)' }}>{d.desc}</p>
@@ -170,10 +170,10 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
 
         {/* AI recommendation tip */}
         <div className="mt-4 p-3 rounded-lg" style={{
-          background: 'rgba(79,110,247,0.06)',
-          border: '1px solid rgba(79,110,247,0.15)',
+          background: 'rgba(34,197,94,0.06)',
+          border: '1px solid rgba(34,197,94,0.15)',
         }}>
-          <p style={{ fontSize: 12, color: 'var(--ds-color-primary)', fontWeight: 600 }}>
+          <p style={{ fontSize: 12, color: 'var(--ds-color-success)', fontWeight: 600 }}>
             La IA recomienda {currSymbol}15-25/día para empezar y optimizar con datos reales en 7-14 días.
           </p>
         </div>
