@@ -135,30 +135,130 @@
   --ds-transition-tap:     80ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ─── Tema claro — deshabilitado, AdFlow es dark-only ────────
-   Redirige al mismo tema oscuro para evitar flash blanco.      */
+/* ─── Tema claro — fondo blanco, colores secundarios ────────── */
 :root[data-theme="light"] {
-  --ds-bg-deep:     #080c18;
-  --ds-bg-surface:  #0b1022;
-  --ds-bg-elevated: #111830;
-  --ds-bg-hover:    #182040;
-  --ds-text-primary:   #ffffff;
-  --ds-text-secondary: rgba(255, 255, 255, 0.65);
-  --ds-text-muted:     rgba(255, 255, 255, 0.40);
-  --ds-text-label:     rgba(255, 255, 255, 0.45);
+  --ds-bg-deep:     #f5f7fa;
+  --ds-bg-surface:  #ffffff;
+  --ds-bg-elevated: #ffffff;
+  --ds-bg-hover:    #f0f2f5;
+
+  --ds-color-primary:        #2563eb;
+  --ds-color-primary-strong: #1d4ed8;
+  --ds-color-primary-soft:   rgba(37, 99, 235, 0.10);
+  --ds-color-primary-border: rgba(37, 99, 235, 0.20);
+  --ds-color-primary-glow:   rgba(37, 99, 235, 0.15);
+
+  --ds-color-accent:      #3b82f6;
+  --ds-color-accent-soft: rgba(59, 130, 246, 0.08);
+
+  --ds-color-success:        #16a34a;
+  --ds-color-success-strong: #15803d;
+  --ds-color-success-soft:   rgba(22, 163, 74, 0.08);
+  --ds-color-success-border: rgba(22, 163, 74, 0.20);
+
+  --ds-color-warning:        #d97706;
+  --ds-color-warning-soft:   rgba(217, 119, 6, 0.08);
+  --ds-color-warning-border: rgba(217, 119, 6, 0.15);
+
+  --ds-color-danger:         #dc2626;
+  --ds-color-danger-strong:  #b91c1c;
+  --ds-color-danger-soft:    rgba(220, 38, 38, 0.06);
+  --ds-color-danger-border:  rgba(220, 38, 38, 0.15);
+
+  --ds-color-locked:        rgba(0, 0, 0, 0.02);
+  --ds-color-locked-border: rgba(0, 0, 0, 0.06);
+  --ds-color-disabled-text: rgba(0, 0, 0, 0.30);
+
+  --ds-surface-primary: rgba(255, 255, 255, 0.90);
+
+  --ds-card-bg:           #ffffff;
+  --ds-card-bg-hover:     #f8f9fb;
+  --ds-card-border:       rgba(0, 0, 0, 0.08);
+  --ds-card-border-hover: rgba(0, 0, 0, 0.14);
+  --ds-card-highlight:    rgba(0, 0, 0, 0.04);
+  --ds-card-border-top:    rgba(0, 0, 0, 0.08);
+  --ds-card-border-mid:    rgba(0, 0, 0, 0.05);
+  --ds-card-border-bottom: rgba(0, 0, 0, 0.02);
+  --ds-card-inner-glow:    0 0 0 1px rgba(0, 0, 0, 0.03) inset;
+
+  --ds-border-soft:    rgba(0, 0, 0, 0.06);
+  --ds-border-active:  rgba(37, 99, 235, 0.30);
+  --ds-border-success: rgba(22, 163, 74, 0.30);
+
+  --ds-surface-glass-blue:  rgba(37, 99, 235, 0.04);
+  --ds-surface-glass-green: rgba(22, 163, 74, 0.05);
+
+  --ds-color-completed:        #16a34a;
+  --ds-color-completed-soft:   rgba(22, 163, 74, 0.08);
+  --ds-color-completed-border: rgba(22, 163, 74, 0.20);
+
+  --ds-color-secondary:        #3b82f6;
+  --ds-color-secondary-soft:   rgba(59, 130, 246, 0.08);
+  --ds-color-secondary-border: rgba(59, 130, 246, 0.15);
+
+  --ds-text-primary:   #111827;
+  --ds-text-secondary: rgba(0, 0, 0, 0.60);
+  --ds-text-muted:     rgba(0, 0, 0, 0.40);
+  --ds-text-label:     rgba(0, 0, 0, 0.50);
+
+  --ds-shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.06);
+  --ds-shadow-md:    0 4px 12px rgba(0, 0, 0, 0.06);
+  --ds-shadow-lg:    0 8px 24px rgba(0, 0, 0, 0.08);
+  --ds-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --ds-shadow-glow:  0 0 16px rgba(37, 99, 235, 0.08);
+
+  --ds-glow-primary:   0 2px 12px rgba(37, 99, 235, 0.12);
+  --ds-glow-success:   0 0 8px rgba(22, 163, 74, 0.12);
+  --ds-glow-warning:   0 0 8px rgba(217, 119, 6, 0.10);
+  --ds-glow-danger:    0 0 8px rgba(220, 38, 38, 0.10);
+  --ds-color-success-glow: rgba(22, 163, 74, 0.12);
+  --ds-color-warning-glow: rgba(217, 119, 6, 0.10);
+  --ds-color-danger-glow:  rgba(220, 38, 38, 0.10);
 }
 
-:root[data-theme="light"] select { color-scheme: dark; }
-:root[data-theme="light"] ::selection { background: rgba(37, 99, 235, 0.30); color: #fff; }
-:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); }
+:root[data-theme="light"] select { color-scheme: light; }
+:root[data-theme="light"] ::selection { background: rgba(37, 99, 235, 0.20); color: #111827; }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.12); }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.20); }
+:root[data-theme="light"] * { scrollbar-color: rgba(0, 0, 0, 0.12) transparent; }
+:root[data-theme="light"] select option { background-color: #fff !important; color: #111827 !important; }
 
-/* Light theme dashboard — same as dark (dark-only app) */
+/* Light dashboard layout */
 :root[data-theme="light"] .dashboard-layout {
-  background-color: #080c18;
-  background-image:
-    radial-gradient(ellipse at 20% 90%, rgba(30, 58, 138, 0.25), transparent 45%),
-    linear-gradient(180deg, #080c18 0%, #0a1020 50%, #080c18 100%);
+  background-color: #f5f7fa;
+  background-image: none;
 }
+:root[data-theme="light"] .dashboard-sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="light"] .card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+:root[data-theme="light"] .card:hover {
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+:root[data-theme="light"] .input-field {
+  background: #f8f9fb;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #111827;
+}
+:root[data-theme="light"] .input-field:focus {
+  border-color: var(--ds-color-primary);
+  background: #ffffff;
+}
+:root[data-theme="light"] .input-field::placeholder { color: rgba(0, 0, 0, 0.35); }
+:root[data-theme="light"] .badge-active  { background: rgba(22, 163, 74, 0.08); color: #16a34a; border-color: rgba(22, 163, 74, 0.20); }
+:root[data-theme="light"] .badge-paused  { background: rgba(217, 119, 6, 0.08); color: #d97706; border-color: rgba(217, 119, 6, 0.15); }
+:root[data-theme="light"] .badge-draft   { background: rgba(0, 0, 0, 0.04); color: rgba(0, 0, 0, 0.50); border-color: rgba(0, 0, 0, 0.08); }
+:root[data-theme="light"] .badge-error   { background: rgba(220, 38, 38, 0.06); color: #dc2626; border-color: rgba(220, 38, 38, 0.15); }
+:root[data-theme="light"] .table-head th { color: rgba(0, 0, 0, 0.50); border-bottom-color: rgba(0, 0, 0, 0.06); }
+:root[data-theme="light"] .table-row { border-bottom-color: rgba(0, 0, 0, 0.04); }
+:root[data-theme="light"] .table-row:hover { background: rgba(0, 0, 0, 0.02); }
+:root[data-theme="light"] .btn-primary { box-shadow: 0 1px 3px rgba(37, 99, 235, 0.20); }
 
 /* ─── Base ───────────────────────────────────────────────────── */
 @layer base {
