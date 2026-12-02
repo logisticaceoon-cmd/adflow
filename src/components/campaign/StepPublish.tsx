@@ -76,7 +76,7 @@ function AdImageCard({
           {pageName.charAt(0)}
         </div>
         <div>
-          <p style={{ fontSize: 11, fontWeight: 700, color: '#fff', lineHeight: 1.2 }}>{pageName}</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--ds-text-primary)', lineHeight: 1.2 }}>{pageName}</p>
           <p style={{ fontSize: 9, color: 'var(--ds-text-muted)' }}>Publicidad</p>
         </div>
       </div>
@@ -106,7 +106,7 @@ function AdImageCard({
       }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{
-            fontSize: 12, fontWeight: 700, color: '#fff', lineHeight: 1.3,
+            fontSize: 12, fontWeight: 700, color: 'var(--ds-text-primary)', lineHeight: 1.3,
             whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
           }}>
             {ad.headline || '—'}
@@ -117,7 +117,7 @@ function AdImageCard({
         </div>
         <div style={{
           padding: '5px 10px', borderRadius: 4, fontSize: 10, fontWeight: 700,
-          background: 'rgba(255,255,255,0.12)', color: '#fff', flexShrink: 0,
+          background: 'rgba(255,255,255,0.12)', color: 'var(--ds-text-primary)', flexShrink: 0,
           whiteSpace: 'nowrap',
         }}>
           {ctaDisplay(ad)}
@@ -304,7 +304,7 @@ export default function StepPublish({
             <p style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ds-color-primary)', marginBottom: 4 }}>
               Tu campaña está lista
             </p>
-            <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 16, fontWeight: 800, color: '#fff', lineHeight: 1.2 }}>
+            <h2 style={{ fontFamily: 'var(--font-display), Space Grotesk, sans-serif', fontSize: 16, fontWeight: 800, color: 'var(--ds-text-primary)', lineHeight: 1.2 }}>
               {campaign?.name || 'Campaña generada por IA'}
             </h2>
           </div>
@@ -338,7 +338,7 @@ export default function StepPublish({
                 <p style={{ fontSize: 8, color: 'var(--ds-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 1 }}>
                   {m.label}
                 </p>
-                <p style={{ fontSize: 12, fontWeight: 700, color: '#fff' }}>{m.value || '—'}</p>
+                <p style={{ fontSize: 12, fontWeight: 700, color: 'var(--ds-text-primary)' }}>{m.value || '—'}</p>
               </div>
             ))}
           </div>
@@ -354,7 +354,7 @@ export default function StepPublish({
               type="button"
               onClick={() => setExpandedSet(isOpen ? -1 : setIdx)}
               className="w-full text-left flex items-center gap-3 transition-colors"
-              style={{ padding: '12px 16px', cursor: 'pointer', background: 'transparent', border: 'none', color: '#fff' }}
+              style={{ padding: '12px 16px', cursor: 'pointer', background: 'transparent', border: 'none', color: 'var(--ds-text-primary)' }}
             >
               <div style={{
                 width: 24, height: 24, borderRadius: '50%', flexShrink: 0,
@@ -483,7 +483,7 @@ export default function StepPublish({
             onClick={onSaveDraft}
             disabled={savingDraft}
             className="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-opacity hover:opacity-80"
-            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', color: '#fff', cursor: 'pointer' }}
+            style={{ background: 'var(--ds-bg-elevated)', border: '1px solid var(--ds-card-border)', color: 'var(--ds-text-primary)', cursor: 'pointer' }}
           >
             {savingDraft ? 'Guardando...' : 'Guardar borrador'}
           </button>

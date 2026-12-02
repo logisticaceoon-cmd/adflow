@@ -137,10 +137,10 @@
 
 /* ─── Tema claro — fondo blanco, colores secundarios ────────── */
 :root[data-theme="light"] {
-  --ds-bg-deep:     #f5f7fa;
-  --ds-bg-surface:  #ffffff;
+  --ds-bg-deep:     #eef1f6;
+  --ds-bg-surface:  #f5f7fa;
   --ds-bg-elevated: #ffffff;
-  --ds-bg-hover:    #f0f2f5;
+  --ds-bg-hover:    #e8ecf2;
 
   --ds-color-primary:        #2563eb;
   --ds-color-primary-strong: #1d4ed8;
@@ -225,40 +225,102 @@
 
 /* Light dashboard layout */
 :root[data-theme="light"] .dashboard-layout {
-  background-color: #f5f7fa;
+  background-color: #eef1f6;
   background-image: none;
 }
 :root[data-theme="light"] .dashboard-sidebar {
   background: #ffffff;
   border-right: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 1px 0 4px rgba(0, 0, 0, 0.03);
 }
+:root[data-theme="light"] .dashboard-panel {
+  background: transparent;
+}
+
+/* Light top bar / header */
+:root[data-theme="light"] .dashboard-topbar,
+:root[data-theme="light"] [class*="breadcrumb"] {
+  color: #111827;
+}
+
+/* Cards: white on grey bg with shadow to separate */
 :root[data-theme="light"] .card {
   background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 :root[data-theme="light"] .card:hover {
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.10);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
+
+/* Inputs */
 :root[data-theme="light"] .input-field {
-  background: #f8f9fb;
+  background: #f5f7fa;
   border-color: rgba(0, 0, 0, 0.12);
   color: #111827;
 }
 :root[data-theme="light"] .input-field:focus {
   border-color: var(--ds-color-primary);
   background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
 }
 :root[data-theme="light"] .input-field::placeholder { color: rgba(0, 0, 0, 0.35); }
+:root[data-theme="light"] textarea.input-field { background: #f5f7fa; }
+
+/* Badges */
 :root[data-theme="light"] .badge-active  { background: rgba(22, 163, 74, 0.08); color: #16a34a; border-color: rgba(22, 163, 74, 0.20); }
 :root[data-theme="light"] .badge-paused  { background: rgba(217, 119, 6, 0.08); color: #d97706; border-color: rgba(217, 119, 6, 0.15); }
 :root[data-theme="light"] .badge-draft   { background: rgba(0, 0, 0, 0.04); color: rgba(0, 0, 0, 0.50); border-color: rgba(0, 0, 0, 0.08); }
 :root[data-theme="light"] .badge-error   { background: rgba(220, 38, 38, 0.06); color: #dc2626; border-color: rgba(220, 38, 38, 0.15); }
+
+/* Tables */
 :root[data-theme="light"] .table-head th { color: rgba(0, 0, 0, 0.50); border-bottom-color: rgba(0, 0, 0, 0.06); }
 :root[data-theme="light"] .table-row { border-bottom-color: rgba(0, 0, 0, 0.04); }
 :root[data-theme="light"] .table-row:hover { background: rgba(0, 0, 0, 0.02); }
+
+/* Buttons */
 :root[data-theme="light"] .btn-primary { box-shadow: 0 1px 3px rgba(37, 99, 235, 0.20); }
+
+/* Sidebar items — fix hardcoded white text */
+:root[data-theme="light"] .sidebar-link,
+:root[data-theme="light"] .dashboard-sidebar a,
+:root[data-theme="light"] .dashboard-sidebar button {
+  color: #374151;
+}
+:root[data-theme="light"] .dashboard-sidebar a:hover,
+:root[data-theme="light"] .dashboard-sidebar button:hover {
+  background: #f0f2f5;
+}
+
+/* Credit box in sidebar */
+:root[data-theme="light"] .credit-box,
+:root[data-theme="light"] [class*="credit"] {
+  background: #f0f4ff;
+  border-color: rgba(37, 99, 235, 0.12);
+}
+
+/* Step indicators in wizard */
+:root[data-theme="light"] .step-indicator {
+  color: #374151;
+}
+
+/* General text overrides for inline styles using '#fff' */
+:root[data-theme="light"] h1,
+:root[data-theme="light"] h2,
+:root[data-theme="light"] h3 {
+  color: #111827;
+}
+
+/* Landing page keeps dark */
+:root[data-theme="light"] .landing-page,
+:root[data-theme="light"] .landing-page h1,
+:root[data-theme="light"] .landing-page h2,
+:root[data-theme="light"] .landing-page h3,
+:root[data-theme="light"] .landing-page p {
+  background: unset;
+  color: unset;
+}
 
 /* ─── Base ───────────────────────────────────────────────────── */
 @layer base {

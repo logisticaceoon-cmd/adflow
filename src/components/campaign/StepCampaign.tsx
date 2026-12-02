@@ -85,7 +85,7 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                 }}>
                   <obj.Icon size={18} style={{ color: active ? obj.color : 'var(--ds-text-secondary)' }} strokeWidth={1.8} />
                 </div>
-                <p style={{ fontSize: 13, fontWeight: 700, color: active ? '#fff' : 'var(--ds-text-primary)', marginBottom: 4 }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--ds-text-primary)', marginBottom: 4 }}>
                   {obj.label}
                 </p>
                 <p style={{ fontSize: 11, color: 'var(--ds-text-secondary)', lineHeight: 1.4 }}>
@@ -129,7 +129,7 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                   style={{
                     padding: '5px 14px', borderRadius: 99, fontSize: 12, fontWeight: 600, cursor: 'pointer',
                     background: form.daily_budget === amount ? 'var(--ds-color-success)' : 'var(--ds-bg-elevated)',
-                    color: form.daily_budget === amount ? '#fff' : 'var(--ds-text-secondary)',
+                    color: form.daily_budget === amount ? '#fff' : 'var(--ds-text-secondary)', /* #fff ok: on green bg */
                     border: form.daily_budget === amount ? '1px solid var(--ds-color-success)' : '1px solid var(--ds-card-border)',
                   }}
                 >
@@ -157,7 +157,7 @@ export default function StepCampaign({ form, setField, currSymbol, budgetUSD, er
                       background: active ? 'rgba(34,197,94,0.08)' : 'var(--ds-bg-elevated)',
                     }}
                   >
-                    <p style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--ds-color-success)' : '#fff' }}>
+                    <p style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--ds-color-success)' : 'var(--ds-text-primary)' }}>
                       {d.label}
                     </p>
                     <p style={{ fontSize: 10, color: 'var(--ds-text-secondary)' }}>{d.desc}</p>

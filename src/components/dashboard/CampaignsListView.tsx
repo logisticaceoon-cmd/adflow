@@ -72,7 +72,7 @@ function ActiveCard({ c, onAction, busy }: { c: Campaign; onAction: (id: string,
         <div className="flex items-start justify-between gap-2 mb-2">
           <div style={{ flex: 1, minWidth: 0 }}>
             <StatusLabel status={c.status} />
-            <p style={{ fontSize: 13, fontWeight: 700, color: '#fff', marginTop: 4, lineHeight: 1.3 }}>
+            <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--ds-text-primary)', marginTop: 4, lineHeight: 1.3 }}>
               {c.name}
             </p>
             <p style={{ fontSize: 10, color: 'var(--ds-text-muted)', marginTop: 2 }}>
@@ -88,14 +88,14 @@ function ActiveCard({ c, onAction, busy }: { c: Campaign; onAction: (id: string,
               <DollarSign size={9} style={{ color: 'var(--ds-text-muted)' }} />
               <span style={{ fontSize: 8, color: 'var(--ds-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Gasto</span>
             </div>
-            <p style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>${(m.spend || 0).toFixed(0)}</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--ds-text-primary)' }}>${(m.spend || 0).toFixed(0)}</p>
           </div>
           <div style={{ padding: '6px 8px', borderRadius: 6, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
             <div className="flex items-center gap-1 mb-1">
               <TrendingUp size={9} style={{ color: 'var(--ds-text-muted)' }} />
               <span style={{ fontSize: 8, color: 'var(--ds-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>ROAS</span>
             </div>
-            <p style={{ fontSize: 13, fontWeight: 700, color: (m.roas ?? 0) >= 4 ? 'var(--ds-color-success)' : (m.roas ?? 0) >= 2 ? 'var(--ds-color-warning)' : '#fff' }}>
+            <p style={{ fontSize: 13, fontWeight: 700, color: (m.roas ?? 0) >= 4 ? 'var(--ds-color-success)' : (m.roas ?? 0) >= 2 ? 'var(--ds-color-warning)' : 'var(--ds-text-primary)' }}>
               {m.roas ? `${m.roas.toFixed(1)}x` : '—'}
             </p>
           </div>
@@ -104,7 +104,7 @@ function ActiveCard({ c, onAction, busy }: { c: Campaign; onAction: (id: string,
               <MousePointerClick size={9} style={{ color: 'var(--ds-text-muted)' }} />
               <span style={{ fontSize: 8, color: 'var(--ds-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Conv.</span>
             </div>
-            <p style={{ fontSize: 13, fontWeight: 700, color: '#fff' }}>{m.conversions || '—'}</p>
+            <p style={{ fontSize: 13, fontWeight: 700, color: 'var(--ds-text-primary)' }}>{m.conversions || '—'}</p>
           </div>
         </div>
       </div>
